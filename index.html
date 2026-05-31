@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10. Sınıf Türk Dili ve Edebiyatı Detaylı Sınav Hazırlık Kılavuzu</title>
+    <style>
+        /* Giriş Sistemi Stilleri */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(90, 24, 24, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .login-box {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border-top: 5px solid #722f37;
+        }
+        
+        .login-box h2 {
+            border: none;
+            padding: 0;
+            margin-top: 0;
+            color: #5a1818;
+            font-size: 18pt;
+        }
+        
+        .login-box p {
+            text-indent: 0;
+            text-align: center;
+            color: #666;
+            font-size: 10.5pt;
+            margin-bottom: 15px;
+        }
+
+        .token-display {
+            background-color: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            padding: 10px;
+            font-size: 16pt;
+            font-weight: bold;
+            color: #2b6cb0;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 11pt;
+            text-align: center;
+        }
+        
+        .login-box button {
+            background-color: #722f37;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 11pt;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+        
+        .login-box button:hover {
+            background-color: #5a1818;
+        }
+        
+        .error-msg {
+            color: #e53e3e;
+            font-size: 10pt;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        /* İçeriğin başlangıçta gizlenmesi/bulanıklaşması için sınıf */
+        .content-blur {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+            transition: filter 0.5s ease;
+        }
+
+        /* Orijinal Kitapçık Stilleri */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.7;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 30px;
+            background-color: #f4f4f6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+        }
+        
+        h1 {
+            font-size: 26pt;
+            color: #5a1818;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            padding-bottom: 15px;
+            border-bottom: 3px double #5a1818;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 14pt;
+            font-style: italic;
+            color: #444444;
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 18pt;
+            color: #722f37;
+            border-left: 6px solid #722f37;
+            padding-left: 12px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eedede;
+            padding-bottom: 5px;
+        }
+        
+        h3 {
+            font-size: 14pt;
+            color: #2c3e50;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 3px;
+        }
+        
+        p {
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: justify;
+            text-indent: 20px;
+        }
+        
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0 35px 0;
+            font-size: 11pt;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        th {
+            background-color: #722f37;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10.5pt;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #faf6f6;
+        }
+        
+        .info-box {
+            background-color: #fdf6f6;
+            border-left: 5px solid #a64444;
+            padding: 18px;
+            margin: 25px 0;
+            font-size: 11.5pt;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .exam-question {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #3182ce;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 4px;
+        }
+        
+        .question-title {
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 12px;
+            font-size: 12pt;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .question-text {
+            font-style: italic;
+            margin-bottom: 18px;
+            background-color: #ffffff;
+            padding: 15px;
+            border-left: 3px solid #cbd5e0;
+            border-radius: 2px;
+            line-height: 1.6;
+        }
+        
+        .answer-box {
+            background-color: #ffffff;
+            border: 1px dashed #cbd5e0;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .answer-title {
+            font-weight: bold;
+            color: #2f855a;
+            margin-bottom: 10px;
+            font-size: 11.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #c6f6d5;
+            padding-bottom: 4px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .bold {
+            font-weight: bold;
+        }
+        
+        .concept-tag {
+            background-color: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+            font-size: 10pt;
+            color: #4a5568;
+        }
+
+        /* Çıkış butonu stili */
+        .logout-btn {
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 10pt;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .logout-btn:hover {
+            background-color: #c53030;
+        }
+    </style>
+</head>
+<body>
+
+<!-- GİRİŞ EKRANI OVERLAY -->
+<div id="login-overlay">
+    <div class="login-box">
+        <h2>Akademixion Protokolü</h2>
+        <p>Bu cihaza özel güvenlik kodunu kullanarak şifrenizi hesaplayın:</p>
+        
+        <!-- Cihaza Özel Kodun Basılacağı Yer -->
+        <div class="token-display" id="generated-token">0000</div>
+        
+        <input type="password" id="password-input" placeholder="Hesaplanan şifreyi giriniz..." onkeypress="checkEnter(event)">
+        <button onclick="validateDynamicPassword()">Sisteme Giriş Yap</button>
+        <div id="error-message" class="error-msg">Hatalı şifre! Algoritmayı tekrar kontrol edin.</div>
+    </div>
+</div>
+
+<!-- ANA İÇERİK (Başlangıçta bulanık) -->
+<div id="main-content" class="content-blur">
+    <div class="container">
+        <!-- Test etmek istersen şifre oturumunu sıfırlama butonu -->
+        <button class="logout-btn" onclick="clearSession()">Oturumu Kapat (Şifre Ekranına Dön)</button>
+
+        <div class="text-center">
+            <h1>10. SINIF TÜRK DİLİ VE EDEBİYATI</h1>
+            <div class="subtitle">2. Dönem 2. Ortak Yazılı Sınavı Genişletilmiş Konu Anlatımı ve Sınav Provası<br><strong>Senaryo 4 Modifikasyonu (Destan Odaklı Üst Düzey Hazırlık)</strong></div>
+        </div>
+
+        <div class="info-box">
+            <strong>Milli Eğitim Bakanlığı Ölçme ve Değerlendirme Çerçeve Notu:</strong> Bu kitapçık, resmi "10. Sınıf Türk Dili ve Edebiyatı Dersi 2. Dönem 2. Ortak Yazılı Konu Soru Dağılım Tablosu (Senaryo 4)" verilerine dayanmaktadır[cite: 1]. Talep doğrultusunda, tabloda bulunan "Fabl" kazanımları tamamen elenmiş; yerine, müfredat derinliği ve kazanım matrisine tam uyumlu şekilde <strong>Destan (Epik Anlatı)</strong> ünitesinin akademik içerikleri yerleştirilmiştir[cite: 1]. Soru sayıları, beceri alanları (Okuma/Yazma) ve hiyerarşi orijinal tabloyla birebir paraleldir[cite: 1].
+        </div>
+
+        <h2>BÖLÜM 1: MODİFİYE EDİLMİŞ SENARYO 4 MATRİS ANALİZİ</h2>
+        <p>Senaryo 4 modelinin temel karakteristiği, öğrencileri doğrudan metin tahlili yapmaya, edebi dönemlerin kodlarını çözmeye ve kurallı epik metin üretmeye yönlendirmesidir. Sınavınızda tam olarak aşağıdaki tablodaki kazanımlardan, belirtilen adetlerde soru çıkacaktır:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Tema Bilgisi</th>
+                    <th style="width: 15%;">Beceri Alanı</th>
+                    <th style="width: 53%;">Öğrenme Çıktıları ve Detaylı Müfredat Kazanımları</th>
+                    <th style="width: 12%;">Soru Sayısı</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold" rowspan="3">3. TEMA:<br>DÜNDEN BUGÜNE</td>
+                    <td>Okuma</td>
+                    <td><span class="bold">TDE2.2.</span> Destan metinlerinde anlam oluşturabilme. Metnin açık ve örtük iletilerini saptama; tarihsel bağlam, toplumsal zemin ve zihniyet ilişkisini kurma[cite: 1].</td>
+                    <td class="text-center bold">1[cite: 1]</td>
+                </tr>
+                <tr>
+                    <td>Okuma</td>
+                    <td><span class="bold">TDE2.3.</span> Destan metinlerini edebi yöntemlerle çözümleyebilme. Metnin yapı unsurlarını (olay örgüsü, şahıs kadrosu, mekan, zaman) belirleme, dil-anlatım özelliklerini ve mitolojik motifleri analiz etme[cite: 1].</td>
+                    <td class="text-center bold">1[cite: 1]</td>
+                </tr>
+                <tr>
+                    <td class="bold">Yazma</td>
+                    <td><span class="bold">TDE4.1 - TDE4.4.</span> Destan türünün yapısal ve içerik özelliklerine uygun olarak yazmayı yönetebilme, epik içerik oluşturabilme, imla ve noktalama kurallarını uygulama, oluşturulan metni değerlendirme[cite: 1].</td>
+                    <td class="text-center bold">1[cite: 1]</td>
+                </tr>
+                <tr>
+                    <td class="bold" rowspan="2">4. TEMA:<br>NESİLLERİN MİRASI</td>
+                    <td rowspan="2">Okuma</td>
+                    <td><span class="bold">TDE2.2.</span> Geleneksel Türk Tiyatrosu (Karagöz, Orta Oyunu, Meddah) ve klasik kültürel metinlerde anlam tabakalarını oluşturabilme, alt metinleri okuma[cite: 1].</td>
+                    <td class="text-center bold">2[cite: 1]</td>
+                </tr>
+                <tr>
+                    <td><span class="bold">TDE2.3.</span> Nesillerin mirası olan metinleri yapısal, dönemsel ve kültürel miras fonksiyonları bakımından edebi yöntemlerle çözümleyebilme[cite: 1].</td>
+                    <td class="text-center bold">1[cite: 1]</td>
+                </tr>
+                <tr>
+                    <td class="bold" colspan="3" style="text-align: right; background-color: #f9f9f9; color: #333;">TOPLAM AÇIK UÇLU MADDE SAYISI:</td>
+                    <td class="text-center bold" style="background-color: #e2e8f0; color: #722f37;">6[cite: 1]</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>BÖLÜM 2: AKADEMİK KONU ANLATIMI VE KAZANIM REHBERİ</h2>
+
+        <h3>1. ÜNİTE: DESTAN (EPİK ANLATI) GELENEĞİ</h3>
+        <p>Destanlar; insanlık tarihinin en eski edebi türlerinden biri olup, milletlerin kolektif bilinçaltını, hayata bakış açılarını, ideallerini ve tarihsel süreçte maruz kaldıkları büyük kırılmaları (büyük göçler, kitlesel savaşlar, istilalar, kıtlık ve doğal afetler) sembolik ve mitolojik bir dille aktaran anonim, uzun manzum ürünlerdir[cite: 1].</p>
+
+        <p><span class="bold">Destanların Oluşum Safhaları:</span> Doğal destanlar bir günde yazılmaz, üç temel aşamadan geçerek son halini alır:
+            <br><strong>1. Çekirdek (Doğuş) Safhası:</strong> Milletin hafızasında derin izler bırakan tarihsel bir olayın yaşanması ve bir kahramanın öne çıkması[cite: 1].
+            <br><strong>2. Yayılma Safhası:</strong> Söz konusu olayın ve kahramanlıkların, sözlü gelenek ürünü olarak ozanlar, baksılar, şamanlar aracılığıyla nesilden nesile, bölgeden bölgeye saz eşliğinde anlatılarak büyümesi, olağanüstü ögelerle zenginleşmesi[cite: 1].
+            <br><strong>3. Derleme (Yazıya Geçirilme) Safhası:</strong> Sözlü gelenekte yaşayan bu devasa epik anlatının, halk kültürünü yakından tanıyan edebi bir şahsiyet (derleyici) tarafından kurallı bir biçimde toparlanıp yazıya aktarılması[cite: 1].
+        </p>
+
+        <p><span class="bold">Doğal ve Yapay Destan Ayrımı:</span> Sınavda kıyaslama olarak sorulma ihtimali yüksektir:
+            <br>- <em>Doğal Destanlar:</em> Anonimdir, sözlü gelenekte olgunlaşır, üç oluşum safhasından geçer[cite: 1]. Örnek: İlyada (Yunan), Ergenekon (Türk)[cite: 1].
+            <br>- <em>Yapay (Suni) Destanlar:</em> Yazarı bellidir, yakın tarihteki bir olayı destan formunda işler, sözlü gelenek aşaması yoktur[cite: 1]. Örnek: Kurtuluş Savaşı Destanı (Nazım Hikmet)[cite: 1].
+        </p>
+
+        <h3>İslamiyet Öncesi Türk Destanlarının Detaylı Tablosu</h3>
+        <p>Metin tahlili sorularında, parçanın hangi devlete veya destana ait olduğunu bilmek doğrudan puan getirir[cite: 1]:</p>
+        <ul>
+            <li><span class="bold">Altay - Yakut Dönemi:</span> <span class="concept-tag">Yaratılış Destanı</span> (Dünyanın var oluşunu, iyilik ve kötülüğün kökenini evrensel mitolojik ögelerle açıklar)[cite: 1].</li>
+            <li><span class="bold">Saka (İskit) Dönemi:</span> 
+                <br>- <span class="concept-tag">Alp Er Tunga Destanı:</span> Türk-İran savaşlarını ve efsanevi Türk hakanı Alp Er Tunga'nın kahramanlıklarını anlatır[cite: 1].
+                <br>- <span class="concept-tag">Şu Destanı:</span> Saka hükümdarı Şu'nun, Makedonyalı İskender'in Doğu seferi sırasındaki mücadelesini konu edinir[cite: 1].</li>
+            <li><span class="bold">Hun Dönemi:</span> <span class="concept-tag">Oğuz Kağan Destanı</span> (Mete Han'ın hayatı etrafında şekillenmiştir; Türk birliğini sağlama ülküsünü sunar)[cite: 1].</li>
+            <li><span class="bold">Göktürk Dönemi:</span> 
+                <br>- <span class="concept-tag">Bozkurt Destanı:</span> Düşman saldırısıyla soyu yok olan Türklerin, dişi bir kurttan yeniden türeyişini anlatır[cite: 1].
+                <br>- <span class="concept-tag">Ergenekon Destanı:</span> Türklerin demir dağı eriterek kurdun rehberliğinde çıkışlarını ve hürriyetlerini kazanmalarını anlatır[cite: 1].</li>
+            <li><span class="bold">Uygur Dönemi:</span> 
+                <br>- <span class="concept-tag">Türeyiş Destanı:</span> Uygur soyunun ilahi bir kurt vasıtasıyla çoğalmasını anlatır[cite: 1].
+                <br>- <span class="concept-tag">Göç Destanı:</span> Kutsal "Yada Taşı"nın verilmesi üzerine ülkeye çöken uğursuzluk ve ardından gelen zorunlu göç trajedisi işlenir[cite: 1].</li>
+        </ul>
+
+        <h3>Destan Yapı Unsurları ve Temel Motifler</h3>
+        <p>Okuma-çözümleme sorularında edebi motiflerin işlevleri sorulmaktadır[cite: 1]:
+            <br>1. <span class="bold">Işık:</span> Mitolojik metinlerde ilahiliğin, kutsiyetin ve saflığın maddesel yansımasıdır[cite: 1].
+            <br>2. <span class="bold">Kurt (Bozkurt):</span> Türk destanlarında kurt; bazen soyun kurucusu (ata), bazen ordunun önünde yürüyen stratejik bir kılavuzdur[cite: 1].
+            <br>3. <span class="bold">Ağaç:</span> Doğurganlık, sülalenin ve devletin köklülüğü (Hayat Ağacı) anlamlarına gelir[cite: 1].
+            <br>4. <span class="bold">Ok ve Yay:</span> Sadece birer silah değil, hukuki ve siyasi üstünlük sembolüdür[cite: 1].
+        </p>
+
+        <h3>2. ÜNİTE: GELENEKSEL TÜRK TİYATROSU VE KÜLTÜREL MİRAS</h3>
+        <p>Geleneksel Türk tiyatrosu; yüzyıllar boyunca sözlü kültür ortamında şekillenmiş, yazılı bir metne dayanmayan (doğaçlama/tuluat), sahne-dekor algısı minimal düzeyde olan seyirlik oyunların genel adıdır[cite: 1].</p>
+
+        <div class="info-box">
+            <strong>Karagöz (Gölge Oyunu) Bölümleri:</strong> Sınavda sıralama veya tanım olarak gelebilir:
+            <ol>
+                <li><strong>Giriş (Mukaddime):</strong> Hacivat'ın müzik eşliğinde "semayi" okuyarak perdeye geldiği başlangıç kısmıdır[cite: 1].</li>
+                <li><strong>Muhavere (Söyleşme):</strong> Karagöz ve Hacivat'ın karşılıklı konuştuğu, tamamen yanlış anlamalara dayalı bölümdür[cite: 1].</li>
+                <li><strong>Fasıl (Asıl Oyun):</strong> Oyuna ismini veren ana olayların yaşandığı, yardımcı karakterlerin dahil olduğu bölümdür[cite: 1].</li>
+                <li><strong>Bitiş:</strong> Olayların çözüldüğü, kusurlar için seyirciden af dilendiği çok kısa bölümdür[cite: 1].</li>
+            </ol>
+        </div>
+
+        <h2>BÖLÜM 3: SENARYO 4 UYUMLU AKADEMİK YAZILI SORULARI</h2>
+
+        <!-- SORU 1 -->
+        <div class="exam-question">
+            <div class="question-title">SORU 1 (Kazanım: TDE2.2. Dünden Bugüne - Metinde Anlam Oluşturabilme)[cite: 1]</div>
+            <div class="question-text">
+                "Uygur ilinde Hulin adlı bir dağ vardı. Bu dağdan iki nehir akardı. Bir gece iki ağacın arasına gökten ilahi bir ışık indi. Günlerce o ışık orada kaldı. Ağacın gövdesi şişti, içinden musiki sesleri geldi. Dokuz ay on gün sonra ağacın gövdesi yarıldı ve içinden beş çocuk çıktı. Uygurlar bu çocukların gökten indiğine inanıp onlara ulu hakanlar gözüyle baktılar ve en küçüğü olan Bögü Kağan'ı hükümdar seçtiler."<br><br>
+                <strong>Yukarıdaki metinden hareketle; "Ağaç" ve "Işık" motiflerinin metindeki işlevini, o dönemin toplumsal inanç sistemi (zihniyet) ve egemenlik anlayışı bağlamında derinlemesine açıklayınız[cite: 1].</strong>
+            </div>
+            <div class="answer-box">
+                <div class="answer-title">Detaylı Çözüm ve Puanlama Kriteri:</div>
+                <p><strong>Toplumsal İnanç Sistemi ve Zihniyet İlişkisi:</strong> Metinde Uygur Dönemi'ne ait Türeyiş Destanı'nın izleri görülmektedir[cite: 1]. Dönemin Şamanist/Kozmolojik Türk zihniyetinde "Ağaç" (Hayat Ağacı), soyun üretkenliğini ve devamlılığını sağlayan kutsal bir nesnedir[cite: 1]. "Işık" ise doğrudan Tanrısal enerjinin tecellisidir[cite: 1]. Çocukların ağaç kovuğundan ve ışıktan doğması, Türklerin doğayı kutsal sayan inancının yansımasıdır[cite: 1].</p>
+                <p><strong>Egemenlik Anlayışı (Kut):</strong> Hükümdar olacak çocukların ilahi bir ışık ve kutsal bir ağaç vasıtasıyla dünyaya gelmesi, yönetim hakkının hükümdara doğrudan Tanrı tarafından verildiği inancını yani <strong>Kut Anlayışını</strong> meşrulaştırma işlevi görür[cite: 1]. Halk, soyu ilahi olan hakanın otoritesine mutlak itaat gösterir[cite: 1].</p>
+            </div>
+        </div>
+
+        <!-- SORU 2 -->
+        <div class="exam-question">
+            <div class="question-title">SORU 2 (Kazanım: TDE2.3. Dünden Bugüne - Metinleri Çözümleyebilme)[cite: 1]</div>
+            <div class="question-text">
+                "Hun hakanı Oğuz, doğduğunda yüzü kara, gözleri kor gibi kızıl, elleri un gibi aktı. Anasının sütünü bir kez emdi, bir daha emmedi; çiğ et, şarap istedi. Ayakları öküz ayağı gibi, beli kurt beli gibi, omuzları samur omuzu gibi, göğsü ayı göğsü gibiydi. Yaşı kırka bastığında, ordusunun önüne düşüp dört bir yana akınlar yaptı."<br><br>
+                <strong>Bu destan parçasındaki kahraman betimlemesinden yola çıkarak;
+                <br>A) Kahramanın fiziksel özelliklerinin benzetildiği unsurların ortak niteliğini yazınız.
+                <br>B) Bu anlatımın edebi işlevini "Alp Kahraman Tipi" ekseninde çözümleyiniz[cite: 1].</strong>
+            </div>
+            <div class="answer-box">
+                <div class="answer-title">Detaylı Çözüm ve Puanlama Kriteri:</div>
+                <p><strong>A) Benzetilen Unsurların Niteliği:</strong> Metinde geçen öküz, kurt, samur ve ayı unsurlarının tamamı yaban tabiatın en güçlü, yırtıcı ve baskın ögeleridir[cite: 1]. This situation demonstrates the direct relationship between the nomadic-steppe lifestyle of pre-Islamic Turks and their language[cite: 1].</p>
+                <p><strong>B) Alp Kahraman Tipi Ekseninde İşlevi:</strong> Destanlardaki idealize edilmiş Türk lider karakteri olan "Alp" tipinin fiziksel ve ruhsal sınırlarını mübalağalı (hiperbolik) bir dille çizmektir[cite: 1]. Alp tipi sıradan bir insan değildir; doğar doğmaz yaban hayatın en üstün fiziksel özelliklerini bünyesinde toplaması, onun milleti kurtaracak karizmatik bir lider (karakter) olarak kurgulanmasını kolaylaştırır[cite: 1].</p>
+            </div>
+        </div>
+
+        <!-- SORU 4 -->
+        <div class="exam-question">
+            <div class="question-title">SORU 4 (Kazanım: TDE2.2. Nesillerin Mirası - Metinde Anlam Oluşturabilme)[cite: 1]</div>
+            <div class="question-text">
+                <strong>HACİVAT:</strong> Karagöz'üm, bendeniz size yararlı bir meşgale buldum. Kitabet öğreneceksiniz, yani yazı yazacaksınız. Böylece cehalet çukurundan kurtulup asri bir beyefendi olursunuz.<br>
+                <strong>KARAGÖZ:</strong> Kim gelmiş? Hititlerin bakkalı mı kalmış? Benim ne işim olur Hitit bakkalıyla, bana ekmek ver sen ekmek!<br>
+                <strong>HACİVAT:</strong> İlahi Karagöz'üm, kitabet diyorum kitabet! Kalem diyorum, hokka diyorum!<br>
+                <strong>KARAGÖZ:</strong> Ha şöyle söylesene be kafadan bacaklı! Kafamı hokka gibi oyup içine mürekkep doldurmadan çekil git şuradan, yoksa patlatırım tokadı!<br><br>
+                <strong>Karagöz ile Hacivat arasındaki bu diyalogda geçen "kitabet - Hititlerin bakkalı" yanlış anlamasından yola çıkarak; metnin alt metninde yatan sosyo-kültürel çatışmayı ve bu çatışmanın oyundaki dramatik işlevini açıklayınız[cite: 1].</strong>
+            </div>
+            <div class="answer-box">
+                <div class="answer-title">Detaylı Çözüm ve Puanlama Kriteri:</div>
+                <p><strong>Sosyo-Kültürel Çatışma (Alt Metin):</strong> Bu diyalog, Osmanlı toplum yapısındaki iki temel sınıfın dilsel ve entelektüel kopukluğunu simgeler[cite: 1]. Hacivat; medrese eğitimi almış, saray diline ve terminolojisine hakim, elitist "yarı aydın" tipidir[cite: 1]. Karagöz ise okuma yazması olmayan ancak pratik zekaya sahip, geçim derdinde olan, halkın yerli unsurunu temsil eder[cite: 1]. Karagöz, soyut kavramları somut ve absürt kelimelerle (kitabet -> Hititlerin bakkalı) çarpıtarak bu elitizmi reddeder[cite: 1].</p>
+                <p><strong>Dramatik İşlev:</strong> Bu yanlış anlamalar, oyundaki temel komedi (güldürü) unsurunu üretir[cite: 1]. Aynı zamanda izleyicinin dikkatini canlı tutarak toplumsal sınıflar arasındaki mesafeyi mizahi bir eleştiri süzgecinden geçirir[cite: 1].</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- LOCAL STORAGE VE DİNAMİK GİRİŞ SCRIPT KODU -->
+<script>
+    let currentToken = 0;
+    // Gizli Algoritma: (Token * 2) + 10
+
+    window.onload = function() {
+        checkLoginStatus();
+    };
+
+    function checkLoginStatus() {
+        var overlay = document.getElementById("login-overlay");
+        var content = document.getElementById("main-content");
+
+        // 1. Durum: Kullanıcı daha önce şifreyi doğru girdi mi?
+        if (localStorage.getItem("akademixion_logged_in") === "true") {
+            // Doğrudan içeriği aç, şifre sorma
+            overlay.style.display = "none";
+            content.classList.remove("content-blur");
+            content.style.pointerEvents = "auto";
+            content.style.userSelect = "auto";
+        } else {
+            // 2. Durum: Giriş yapılmamış, cihaz kodunu ayarla
+            setupDeviceToken();
+        }
+    }
+
+    function setupDeviceToken() {
+        // Cihazın daha önce kaydedilmiş bir kodu var mı?
+        let storedToken = localStorage.getItem("akademixion_device_token");
+
+        if (!storedToken) {
+            // Eğer ilk defa açılıyorsa bu cihaza özel sabit bir kod üretem
+            storedToken = Math.floor(1000 + Math.random() * 9000);
+            localStorage.setItem("akademixion_device_token", storedToken);
+        }
+
+        currentToken = parseInt(storedToken);
+        document.getElementById("generated-token").innerText = currentToken;
+    }
+
+    function validateDynamicPassword() {
+        var passwordField = document.getElementById("password-input");
+        var errorMsg = document.getElementById("error-message");
+        var overlay = document.getElementById("login-overlay");
+        var content = document.getElementById("main-content");
+        
+        var expectedPassword = (currentToken * 2) + 10;
+        
+        if (parseInt(passwordField.value) === expectedPassword) {
+            // Giriş Başarılı: LocalStorage'a kaydet (Bir daha sorma)
+            localStorage.setItem("akademixion_logged_in", "true");
+
+            // Ekran efektlerini kaldır
+            overlay.style.opacity = "0";
+            setTimeout(function() {
+                overlay.style.display = "none";
+            }, 500);
+            
+            content.classList.remove("content-blur");
+            content.style.pointerEvents = "auto";
+            content.style.userSelect = "auto";
+        } else {
+            // Giriş Başarısız: Hata ver ama KODU DEĞİŞTİRME (Cihaza özel sabit kalıyor)
+            errorMsg.style.display = "block";
+            passwordField.value = "";
+            passwordField.focus();
+        }
+    }
+
+    // Enter tuşu kontrolü
+    function checkEnter(event) {
+        if (event.key === "Enter") {
+            validateDynamicPassword();
+        }
+    }
+
+    // Oturumu Manuel Kapatma (Geliştirici/Test Seçeneği)
+    function clearSession() {
+        localStorage.removeItem("akademixion_logged_in");
+        alert("Oturum kapatıldı. Sayfa yenilendiğinde şifre ekranı tekrar gelecektir.");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
